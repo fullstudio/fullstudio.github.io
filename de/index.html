@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-1BwCD63r7KzIB6okd+vinY4DIkL+OEpUy3H82cM0UVs='; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Full Studio: KI-Assistenten, Bots, Apps und Automatisierung aus einer Hand.">
+<title>Full Studio | KI-Lösungen für kleine Unternehmen</title>
+<style>
+:root{color-scheme:dark;font:17px/1.55 system-ui,sans-serif;--line:#ffffff1f;--card:#ffffff0a;--muted:#a7a9be;--a:#8ea2ff;--b:#67d3e8;--c:#a5b4fc;--g:linear-gradient(90deg,var(--a),var(--c),var(--b));--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#08080f}
+body{margin:0;color:#f4f4fb;overflow-x:hidden;background:radial-gradient(40rem 30rem at 10% 0,#7c3aed40,transparent),radial-gradient(35rem 30rem at 95% 15%,#06b6d42e,transparent),radial-gradient(40rem 30rem at 50% 100%,#db277726,transparent)}
+.wrap{max-width:60rem;margin:auto;padding:0 1.25rem}
+a{color:inherit;text-underline-offset:.2em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-family:var(--mono);font-size:.85rem}
+nav a{text-decoration:none;margin-left:1.1rem;color:var(--muted)}nav strong{color:#fff}
+.hero{text-align:center;padding:4.5rem 0 3rem}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:.35rem .9rem;font:.8rem var(--mono)}
+.pill b{color:#4ade80;animation:blink 1.6s infinite}
+h1{font-size:clamp(2.6rem,10vw,5.5rem);line-height:1;letter-spacing:-.04em;margin:1.4rem 0}
+h1 span{background:var(--g);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s ease-in-out infinite alternate}
+.lead{color:var(--muted);font-size:1.15rem;max-width:32rem;margin:0 auto 1.8rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);margin:.25rem}
+.btn.main{background:#fff;color:#08080f;box-shadow:0 0 34px #a78bfa80}
+.term{max-width:34rem;margin:3rem auto 0;text-align:left;border:1px solid var(--line);border-radius:14px;background:#0d0d18;font:.85rem/1.9 var(--mono);overflow:hidden}
+.bar{padding:.3rem .9rem;border-bottom:1px solid var(--line);color:#ff5f57;letter-spacing:.2em}.bar i{font-style:normal;color:#febc2e}.bar u{text-decoration:none;color:#28c840}
+.term div:last-child{padding:.9rem 1rem}.term p{margin:0;animation:in .4s both}
+.term p:nth-child(2){animation-delay:.7s}.term p:nth-child(3){animation-delay:1.4s}.term p:nth-child(4){animation-delay:2.1s}
+.ok{color:#4ade80}.cur{display:inline-block;width:.55em;height:1em;background:#fff;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+h2{font-size:1.8rem;letter-spacing:-.02em;margin:4rem 0 1.2rem}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.card{grid-column:span 2;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:1.4rem;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--a)}
+.card h3{margin:.2rem 0 .4rem}.card p{margin:0;color:var(--muted)}
+.big{grid-column:span 4}.big img{border-radius:18px;display:block;margin-bottom:1rem}
+.soon{border-style:dashed;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}.tags span{font:.75rem var(--mono);border:1px solid var(--line);border-radius:99px;padding:.15rem .65rem}
+.emoji{font-size:1.8rem}
+.cta{text-align:center;margin-top:4rem;padding:3rem 1.25rem;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#7c3aed33,#06b6d426)}
+.cta h2{margin:0 0 1.2rem}.cta .btn{overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font:.8rem var(--mono);padding:2.5rem 0}
+@keyframes blink{50%{opacity:.2}}@keyframes flow{to{background-position:100%}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:700px){.card,.big{grid-column:span 6}.hero{padding-top:2.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.6rem}summary{cursor:pointer;font-weight:650}details p{color:var(--muted);margin:.6rem 0 0}
+.wide{grid-column:span 6}
+ul{margin:.3rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.intro{color:var(--muted);max-width:40rem;margin:0 0 1.2rem}
+button.btn{font:inherit;font-weight:700;cursor:pointer}
+.ico{width:2.4rem;height:2.4rem;padding:.5rem;border:1px solid var(--line);border-radius:12px;fill:none;stroke:var(--a);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.6rem;transition:box-shadow .3s}
+.card:hover .ico{box-shadow:0 0 22px #8ea2ff66}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent);transform:scaleX(0);transition:transform .5s}
+.card:hover::before{transform:scaleX(1)}
+.btn{transition:transform .2s,box-shadow .3s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #8ea2ff55}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent)}
+.hero>*{animation:in .7s both}.hero h1{animation-delay:.1s}.hero .lead{animation-delay:.2s}.hero .btn{animation-delay:.3s}
+@supports (animation-timeline:view()){main h2,main .card,main details,.cta{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button.btn:not(.main){background:var(--card);color:inherit}
+.lang a{margin-left:.6rem}.lang{margin-left:.8rem}.lang a[aria-current]{color:#fff;font-weight:700}
+nav{flex-wrap:wrap;gap:.6rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><strong>fullstudio_</strong><span><a href="#ai">Leistungen</a><a href="#contact">Kontakt</a><span class="lang"><a href="/">RU</a><a href="/de/" aria-current="page">DE</a><a href="/en/">EN</a></span></span></nav>
+<header class="hero">
+<span class="pill"><b>●</b> offen für Aufträge</span>
+<h1>Weniger Routine. <span>Mehr Geschäft.</span></h1>
+<p class="lead">Ich befreie kleine Unternehmen von Routinearbeit: KI-Assistenten, Bots und Apps aus einer Hand. Vom Server bis zum Start mache ich alles selbst, und Sie sprechen direkt mit der Person, die Ihre Lösung baut.</p>
+<a class="btn main" href="#contact">Projekt besprechen</a><a class="btn" href="#ai">Was ich mache ↓</a>
+</header>
+<main>
+<h2 id="ai">KI, die für Sie arbeitet</h2>
+<p class="intro">Sie bekommen keine Sammlung von Programmen, sondern ein fertiges System, das arbeitet. Ich übernehme den ganzen Weg: Server, KI-Einrichtung und Automatisierung. Die Routine läuft von selbst, und Sie kümmern sich um das, was Umsatz bringt.</p>
+<div class="grid">
+<article class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><h3>Infrastruktur komplett</h3><p>Ich richte Server und KI-Umgebung von Grund auf ein. Technisches Wissen brauchen Sie nicht.</p></article>
+<article class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></svg><h3>Ein Assistent, der immer da ist</h3><p>Er beantwortet Kundenfragen anhand Ihrer Unterlagen und nimmt Anfragen an, auch wenn Sie beschäftigt sind.</p></article>
+<article class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15m0 5v-5h5"/></svg><h3>Zeit, die Sie zurückbekommen</h3><p>Dokumente, Tabellen, Erinnerungen und Berichte müssen Sie nicht mehr von Hand erledigen.</p></article>
+</div>
+<h2>Häufige Fragen</h2>
+<details><summary>Was kostet das?</summary><p>Das hängt von der Aufgabe ab. Sie erfahren den Preis vor Arbeitsbeginn und entscheiden in Ruhe.</p></details>
+<details><summary>Brauche ich technisches Wissen?</summary><p>Nein. Erzählen Sie mir einfach, was Ihre Zeit kostet. Um die Technik kümmere ich mich.</p></details>
+<details><summary>Kann man mit KI geschriebenem Code vertrauen?</summary><p>KI beschleunigt die Arbeit, die Verantwortung für das Ergebnis trage ich. Vor der Übergabe testen Sie die Lösung mit Ihren eigenen Aufgaben.</p></details>
+<details><summary>Was passiert mit meinen Daten?</summary><p>Wir klären vorab, welche Daten nötig sind und welche KI-Dienste sie verarbeiten. Ihr Projekt veröffentliche ich nicht ohne Ihre Zustimmung.</p></details>
+<details><summary>Wie fangen wir an?</summary><p>Mit einer kurzen Nachricht. Ich stelle Rückfragen und schlage den ersten Schritt vor.</p></details>
+<section class="cta" id="contact">
+<h2>Welche Routine soll zuerst weg?</h2>
+<p>Beschreiben Sie in ein paar Sätzen, wofür Ihre Zeit draufgeht. Ich antworte innerhalb von zwei Tagen mit einem Lösungsvorschlag.</p>
+<button type="button" class="btn main" data-chat="tg">Telegram</button><button type="button" class="btn main" data-chat="wa">WhatsApp</button>
+<button type="button" class="btn" data-chat="mail">E-Mail schreiben</button>
+
+</section>
+</main>
+<footer>© 2026 Full Studio · <a href="https://github.com/fullstudio">GitHub</a></footer>
+</div>
+<script>
+for (const b of document.querySelectorAll('[data-chat]')) b.addEventListener('click', () => {
+  const n = [...'9784480118634'].reverse().join('');
+  if (b.dataset.chat === 'mail') {
+    location.href = 'mailto:' + [...'moc.duolci@1leeef'].reverse().join('') + '?subject=Anfrage&body=Guten%20Tag%2C%0A%0Awelche%20Aufgabe%20soll%20automatisiert%20werden%3A%0AMein%20Unternehmen%3A%0AGew%C3%BCnschter%20Termin%3A%0A';
+    return;
+  }
+  location.href = b.dataset.chat === 'tg' ? 'https://t.me/+' + n : 'https://wa.me/' + n;
+});
+</script>
+</body>
+</html>
