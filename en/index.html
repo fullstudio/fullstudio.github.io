@@ -50,7 +50,7 @@ details[open] summary::after{content:"−"}details p{margin:0 0 1.4rem;color:var
 .cta{display:block;margin-top:clamp(5rem,10vw,8rem);padding:clamp(2rem,6vw,4.5rem);border:1px solid var(--line);border-radius:28px;background:linear-gradient(130deg,#232a5c,#10131f 60%)}
 .cta h2{max-width:36rem}.cta p{max-width:34rem;color:#c6c9d6;margin:1.25rem 0 2rem}
 .cta .btn{margin:0 .6rem .6rem 0}
-footer{display:flex;justify-content:space-between;gap:1rem;padding:2.5rem 0;color:var(--muted);font-size:.85rem}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2.5rem 0;color:var(--muted);font-size:.85rem}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .hero>*{animation:in .7s both}.hero h1{animation-delay:.08s}.hero .intro{animation-delay:.16s}.hero .facts{animation-delay:.24s}
 @media(max-width:800px){section{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts li{padding:1.1rem 0}.facts li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
@@ -82,9 +82,9 @@ footer{display:flex;justify-content:space-between;gap:1rem;padding:2.5rem 0;colo
 
 </section>
 </main>
-<footer>© 2026 Full Studio <a href="https://github.com/fullstudio">GitHub</a> <button type="button" id="cookies">Cookie settings</button></footer>
+<footer>© 2026 Full Studio <a href="https://github.com/fullstudio">GitHub</a> <a href="/en/privacy.html">Privacy</a> <button type="button" id="cookies">Cookie settings</button></footer>
 </div>
-<div id="consent" role="region" aria-label="Cookies" hidden><p>May we collect visit statistics? Google Analytics shows how many people visit this site and what they open. Google receives data about your device and visit and sets cookies. Nothing loads without your consent, and you can change your choice at the bottom of the page.</p><div><button type="button" class="btn" id="no">Decline</button><button type="button" class="btn" id="yes">Allow</button></div></div>
+<div id="consent" role="region" aria-label="Cookies" hidden><p>May we collect visit statistics? Google Analytics shows how many people visit this site and what they open. Google receives data about your device and visit and sets cookies. Nothing loads without your consent, and you can change your choice at the bottom of the page. <a href="/en/privacy.html">Privacy</a></p><div><button type="button" class="btn" id="no">Decline</button><button type="button" class="btn" id="yes">Allow</button></div></div>
 <script>
 for (const b of document.querySelectorAll('[data-chat]')) b.addEventListener('click', () => {
   const n = [...'9784480118634'].reverse().join('');
