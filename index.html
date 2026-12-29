@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-D6ViC39GBrc5HfbZzpaX6WjHlor6VA7LmOJSnNQvIAA='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://www.googletagmanager.com https://*.google-analytics.com; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-2mjsPw6EMSqCZA9UXRYjwywAlVBoxjWkz4DCBbyti5s=' https://www.googletagmanager.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Full Studio: ИИ-системы, боты, приложения и автоматизация под ключ.">
 <title>Full Studio | ИИ-разработчик приложений</title>
 <style>/* Manrope, SIL Open Font License */
@@ -56,6 +56,9 @@ footer{display:flex;justify-content:space-between;gap:1rem;padding:2.5rem 0;colo
 @media(max-width:800px){section{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts li{padding:1.1rem 0}.facts li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:520px){nav{justify-content:flex-start;column-gap:1.25rem;row-gap:.7rem}nav>span{display:contents}nav strong{margin-right:auto;font-size:.95rem}.lang{order:1;margin:0;gap:.15rem}.lang a{padding:.1rem .45rem;margin:0}nav::after{content:"";order:2;flex-basis:100%}nav>span>a{order:3}.actions,.intro>div{width:100%}.actions .btn,.cta .btn,.hero div>.btn{display:block;width:100%;margin:0 0 .7rem;text-align:center}.actions{gap:0}}
+#consent{position:fixed;z-index:9;right:1rem;bottom:1rem;left:1rem;max-width:34rem;margin-left:auto;padding:1.4rem;border:1px solid var(--line);border-radius:20px;background:#141724;box-shadow:0 18px 60px #000a;font-size:.92rem}
+#consent[hidden]{display:none}#consent p{margin:0 0 1rem;color:#c6c9d6}#consent div{display:flex;gap:.6rem}#consent .btn{flex:1;padding:.75rem 1rem;text-align:center}
+#cookies{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 </style>
 </head>
 <body>
@@ -79,8 +82,9 @@ footer{display:flex;justify-content:space-between;gap:1rem;padding:2.5rem 0;colo
 
 </section>
 </main>
-<footer>© 2026 Full Studio <a href="https://github.com/fullstudio">GitHub</a></footer>
+<footer>© 2026 Full Studio <a href="https://github.com/fullstudio">GitHub</a> <button type="button" id="cookies">Настройки cookies</button></footer>
 </div>
+<div id="consent" role="region" aria-label="Cookies" hidden><p>Можно собирать статистику посещений? Google Analytics покажет, сколько людей заходит на сайт и что они открывают. Google получит данные о вашем устройстве и посещении и сохранит cookies. Без согласия ничего не загружается, выбор можно изменить внизу страницы.</p><div><button type="button" class="btn" id="no">Отказаться</button><button type="button" class="btn" id="yes">Разрешить</button></div></div>
 <script>
 for (const b of document.querySelectorAll('[data-chat]')) b.addEventListener('click', () => {
   const n = [...'9784480118634'].reverse().join('');
@@ -89,6 +93,38 @@ for (const b of document.querySelectorAll('[data-chat]')) b.addEventListener('cl
     return;
   }
   location.href = b.dataset.chat === 'tg' ? 'https://t.me/+' + n : 'https://wa.me/' + n;
+});
+// Google tag. It loads only after the visitor agrees.
+const TAG = 'GT-5DFRF2', box = document.getElementById('consent');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+function loadTag() {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TAG;
+  document.head.append(s);
+  gtag('js', new Date());
+  gtag('config', TAG);
+}
+const saved = () => { try { return localStorage.getItem('consent'); } catch { return null; } };
+const save = v => { try { localStorage.setItem('consent', v); } catch {} };
+if (saved() === 'yes') loadTag(); else if (saved() !== 'no') box.hidden = false;
+document.getElementById('cookies').addEventListener('click', () => { box.hidden = false; });
+document.getElementById('yes').addEventListener('click', () => {
+  box.hidden = true;
+  if (saved() !== 'yes') { save('yes'); loadTag(); }
+});
+document.getElementById('no').addEventListener('click', () => {
+  box.hidden = true;
+  const was = saved() === 'yes';
+  save('no');
+  if (!was) return;
+  for (const c of document.cookie.split('; ')) if (c.startsWith('_ga')) {
+    const n = c.split('=')[0];
+    document.cookie = n + '=; Max-Age=0; path=/';
+    document.cookie = n + '=; Max-Age=0; path=/; domain=' + location.hostname;
+  }
+  location.reload();
 });
 </script>
 </body>
